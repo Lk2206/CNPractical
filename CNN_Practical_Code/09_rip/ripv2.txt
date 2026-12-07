@@ -1,0 +1,17 @@
+RIPv2 – PACKET TRACER EXAMPLE
+
+Configure interface addresses on all routers first. Example R1:
+ enable
+ configure terminal
+ router rip
+ version 2
+ no auto-summary
+ network 192.168.1.0
+ network 10.0.0.0
+ end
+ show ip route
+ show ip protocols
+
+R2/R3: enable router rip, version 2, no auto-summary, then add each directly connected major network using network commands.
+Use the actual networks present in your topology. Verify learned routes (R) with show ip route and test PCs with ping.
+RIPv2 supports classless routing and carries subnet masks in updates.

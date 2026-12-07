@@ -1,0 +1,20 @@
+WIRESHARK – ETHERNET, IPv4, TCP AND UDP FORMAT OBSERVATION
+
+1. Start Wireshark and select the active Ethernet/Wi-Fi interface.
+2. Generate traffic (ping, web browsing, TCP client/server or UDP client/server).
+3. Use display filters:
+   eth
+   ip
+   tcp
+   udp
+   tcp.port == 5000
+   udp.port == 5003
+4. Select a packet and expand Packet Details.
+
+Fields to identify:
+Ethernet II: Destination MAC, Source MAC, Type/EtherType, payload, FCS (may not be captured).
+IPv4: Version, IHL, DSCP/ECN, Total Length, Identification, Flags, Fragment Offset, TTL, Protocol, Header Checksum, Source IP, Destination IP.
+TCP: Source Port, Destination Port, Sequence Number, Acknowledgment Number, Header Length, Flags (SYN/ACK/FIN/RST/PSH/URG), Window, Checksum, Urgent Pointer, options.
+UDP: Source Port, Destination Port, Length, Checksum, data.
+
+For a TCP handshake, filter tcp and identify SYN, SYN-ACK, ACK. For UDP, note that there is no handshake. Capture on the correct interface and avoid interpreting encrypted application payload as readable text.

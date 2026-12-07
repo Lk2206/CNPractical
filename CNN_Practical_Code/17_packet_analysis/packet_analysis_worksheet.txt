@@ -1,0 +1,11 @@
+PRACTICAL 17 – WIRED NETWORK PACKET ANALYSIS
+
+Procedure:
+1. Connect the PC to a wired Ethernet network.
+2. Open Wireshark and select the Ethernet interface.
+3. Capture traffic while running ping and a TCP/UDP client-server example.
+4. Apply filters: eth, ip, tcp, udp.
+5. Select representative packets and expand Ethernet II, Internet Protocol Version 4, Transmission Control Protocol and User Datagram Protocol.
+6. Record source/destination MAC and IP, protocol, ports, packet length, TTL, TCP flags/sequence/acknowledgment or UDP length/checksum.
+7. Compare TCP's connection-oriented handshake/reliability with UDP's connectionless datagram behavior.
+Use the field checklist in Practical 14.

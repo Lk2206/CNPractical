@@ -1,0 +1,8 @@
+PACKET TRACER SUBNETTING TEST
+1. Choose a base network, e.g. 192.168.10.0/24.
+2. Decide required subnets/hosts and calculate prefix lengths.
+3. Assign each subnet's network ID, mask, usable range and broadcast address.
+4. Put PCs in the correct subnet and configure router interfaces with an address in each subnet.
+5. Set each PC's default gateway to its router interface.
+6. Test same-subnet and inter-subnet connectivity with ping.
+7. Verify router interfaces using show ip interface brief and routes using show ip route.

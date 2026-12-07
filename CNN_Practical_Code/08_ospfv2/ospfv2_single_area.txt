@@ -1,0 +1,21 @@
+SINGLE-AREA OSPFv2 – PACKET TRACER EXAMPLE
+
+Example topology: R1—R2—R3. Configure interface IP addresses first.
+R1 LAN 192.168.1.0/24; R1-R2 10.0.12.0/30; R2-R3 10.0.23.0/30; R3 LAN 192.168.3.0/24.
+
+On R1 (adjust interface names/IPs to your topology):
+ enable
+ configure terminal
+ router ospf 1
+ router-id 1.1.1.1
+ network 192.168.1.0 0.0.0.255 area 0
+ network 10.0.12.0 0.0.0.3 area 0
+ end
+ show ip ospf neighbor
+ show ip route ospf
+ show ip protocols
+
+On R2 use router-id 2.2.2.2 and advertise 10.0.12.0/30 plus 10.0.23.0/30 in area 0.
+On R3 use router-id 3.3.3.3 and advertise 10.0.23.0/30 plus 192.168.3.0/24 in area 0.
+Test end-to-end using ping between PCs on the two LANs.
+Wildcard masks: /24 = 0.0.0.255; /30 = 0.0.0.3.

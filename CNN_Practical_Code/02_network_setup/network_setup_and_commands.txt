@@ -1,0 +1,59 @@
+PRACTICAL 2 – SMALL WIRED/WIRELESS NETWORK
+
+A. Wired network (2–4 PCs)
+1. Connect each PC's Ethernet NIC to a switch using straight-through Ethernet cables.
+2. Ensure the NIC driver is installed and link LEDs are active.
+3. Assign unique IPv4 addresses in the same subnet, for example:
+   PC1 192.168.10.1 / 255.255.255.0
+   PC2 192.168.10.2 / 255.255.255.0
+   PC3 192.168.10.3 / 255.255.255.0
+   PC4 192.168.10.4 / 255.255.255.0
+   Default gateway may be left blank if there is no router.
+4. On Windows: Settings > Network & Internet > Advanced network settings > More adapter options > Ethernet > Properties > IPv4.
+5. Test from PC1: ping 192.168.10.2. Enable Network Discovery / ICMP Echo in firewall if required.
+
+B. Wireless network
+1. Connect an access point to the switch/router using Ethernet.
+2. Configure SSID (e.g. CN-Lab), WPA2/WPA3 security and a strong passphrase.
+3. Connect wireless clients to the SSID and assign unique IPs in the same subnet (or use DHCP).
+4. Test with ping. Do not use an open Wi-Fi network in a real environment.
+
+C. Common commands
+Windows:
+  ipconfig /all
+  ping 192.168.10.2
+  pathping 8.8.8.8
+  arp -a
+  netstat -ano
+  nbtstat -n
+  nslookup example.com
+  route print
+  tracert example.com
+  nmap -sn 192.168.10.0/24
+Linux/macOS equivalents:
+  ip addr (or ifconfig)
+  ping -c 4 192.168.10.2
+  traceroute example.com
+  arp -a (or ip neigh)
+  ss -tulnp (netstat may be installed)
+  nslookup example.com
+  ip route
+  nmap -sn 192.168.10.0/24
+
+D. Cisco Packet Tracer switch port assignment
+Switch CLI example:
+  enable
+  configure terminal
+  hostname SW1
+  interface range fastEthernet 0/1-4
+  switchport mode access
+  switchport access vlan 10
+  no shutdown
+  exit
+  vlan 10
+  name LAB
+  end
+  show vlan brief
+  show interfaces status
+
+Use a router or Layer-3 switch if communication between different VLANs/subnets is required.
